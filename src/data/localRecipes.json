@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "name": "Potato Tortilla",
+    "name_es": "Tortilla de papas",
+    "emoji": "🥔",
+    "time": 35,
+    "ingredients": ["potato", "egg", "onion", "oil", "salt"]
+  },
+  {
+    "id": 2,
+    "name": "Chicken Rice",
+    "name_es": "Arroz con pollo",
+    "emoji": "🍗",
+    "time": 40,
+    "ingredients": ["rice", "chicken", "onion", "garlic", "broth"]
+  },
+  {
+    "id": 3,
+    "name": "Buffalo Wings",
+    "name_es": "Alitas búfalo",
+    "emoji": "🔥",
+    "time": 45,
+    "ingredients": ["chicken", "buffalo sauce", "garlic", "lemon pepper"]
+  },
+  {
+    "id": 4,
+    "name": "Scrambled Eggs",
+    "name_es": "Huevos revueltos",
+    "emoji": "🍳",
+    "time": 10,
+    "ingredients": ["egg", "butter", "salt"]
+  },
+  {
+    "id": 5,
+    "name": "Garlic Pasta",
+    "name_es": "Pasta al ajo",
+    "emoji": "🍝",
+    "time": 20,
+    "ingredients": ["pasta", "garlic", "olive oil", "cheese"]
+  },
+  {
+    "id": 6,
+    "name": "Tomato Pasta",
+    "name_es": "Pasta con tomate",
+    "emoji": "🍅",
+    "time": 25,
+    "ingredients": ["pasta", "tomato", "garlic", "onion", "olive oil"]
+  },
+  {
+    "id": 7,
+    "name": "Fried Rice",
+    "name_es": "Arroz frito",
+    "emoji": "🍚",
+    "time": 20,
+    "ingredients": ["rice", "egg", "onion", "soy sauce", "oil"]
+  },
+  {
+    "id": 8,
+    "name": "Grilled Cheese",
+    "name_es": "Sándwich de queso",
+    "emoji": "🧀",
+    "time": 10,
+    "ingredients": ["bread", "cheese", "butter"]
+  },
+  {
+    "id": 9,
+    "name": "Chicken Salad",
+    "name_es": "Ensalada de pollo",
+    "emoji": "🥗",
+    "time": 15,
+    "ingredients": ["chicken", "lettuce", "tomato", "olive oil"]
+  },
+  {
+    "id": 10,
+    "name": "Mashed Potatoes",
+    "name_es": "Puré de papas",
+    "emoji": "🥣",
+    "time": 30,
+    "ingredients": ["potato", "butter", "milk", "salt"]
+  },
+  {
+    "id": 11,
+    "name": "Omelette",
+    "name_es": "Tortilla francesa",
+    "emoji": "🥚",
+    "time": 10,
+    "ingredients": ["egg", "cheese", "onion", "salt"]
+  },
+  {
+    "id": 12,
+    "name": "Pancakes",
+    "name_es": "Panqueques",
+    "emoji": "🥞",
+    "time": 20,
+    "ingredients": ["flour", "egg", "milk", "sugar", "butter"]
+  }
+]
