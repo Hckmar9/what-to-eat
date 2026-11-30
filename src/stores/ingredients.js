@@ -6,7 +6,8 @@ const STORAGE_KEY = 'what-to-eat:ingredients'
 function load() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY))
-    return Array.isArray(saved) ? saved : []
+    // Canonicalize too: older versions could save "pollo" or "Mushrooms" as typed.
+    return Array.isArray(saved) ? [...new Set(saved.map(toCanonical).filter(Boolean))] : []
   } catch {
     return []
   }
