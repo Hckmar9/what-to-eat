@@ -1,9 +1,10 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { filterRecipes, allIngredients } from '@/utils/filterRecipes'
 import localRecipes from '@/data/localRecipes.json'
 import { youtubeUrl, googleUrl } from '@/utils/recipeLinks'
-import { t, ingredientName, recipeName } from '@/i18n'
+import { findOnlineRecipes } from '@/utils/mealdb'
+import { t, locale, ingredientName, recipeName, toCanonical } from '@/i18n'
 import {
   userIngredients,
   addIngredient,
@@ -20,6 +21,35 @@ const available = computed(() => suggestions.filter((s) => !userIngredients.valu
 const quickPicks = computed(() => available.value.slice(0, 8))
 // Dropdown shows names in the current language; the store maps them back to canonical keys.
 const dropdownItems = computed(() => available.value.map(ingredientName))
+
+// Online ideas are fetched on demand (the free API is rate limited) and cleared when
+// the ingredients change, so they never describe a different fridge.
+const online = ref({ status: 'idle', recipes: [] })
+let searchId = 0
+
+async function searchOnline() {
+  const id = ++searchId
+  online.value = { status: 'loading', recipes: [] }
+  try {
+    const recipes = await findOnlineRecipes(userIngredients.value.map(toCanonical))
+    if (id === searchId) online.value = { status: 'done', recipes }
+  } catch {
+    if (id === searchId) online.value = { status: 'error', recipes: [] }
+  }
+}
+
+watch(
+  userIngredients,
+  () => {
+    searchId++
+    online.value = { status: 'idle', recipes: [] }
+  },
+  { deep: true },
+)
+
+const onlineYoutube = (recipe) =>
+  recipe.youtube ??
+  `https://www.youtube.com/results?search_query=${encodeURIComponent(`${recipe.name} recipe`)}`
 
 function submit() {
   addIngredient(search.value)
@@ -183,6 +213,109 @@ function submit() {
         </v-card-actions>
       </v-card>
     </TransitionGroup>
+
+    <!-- Online ideas -->
+    <section v-if="userIngredients.length" class="mt-12">
+      <div class="d-flex align-center justify-space-between flex-wrap ga-3 mb-1">
+        <h2 class="text-h5 font-weight-bold">
+          {{ t('online.title') }}
+          <v-chip
+            v-if="online.status === 'done' && online.recipes.length"
+            size="small"
+            color="secondary"
+            class="ml-1"
+          >
+            {{ online.recipes.length }}
+          </v-chip>
+        </h2>
+        <v-btn
+          v-if="online.status !== 'done'"
+          color="primary"
+          variant="tonal"
+          prepend-icon="mdi-web"
+          :loading="online.status === 'loading'"
+          @click="searchOnline"
+        >
+          {{ online.status === 'error' ? t('online.retry') : t('online.search') }}
+        </v-btn>
+      </div>
+      <p class="text-medium-emphasis mb-4">
+        {{ t('online.subtitle') }}
+        <template v-if="locale === 'es'"> {{ t('online.languageNote') }}</template>
+      </p>
+
+      <v-alert v-if="online.status === 'error'" type="warning" variant="tonal" class="mb-4">
+        {{ t('online.error') }}
+      </v-alert>
+
+      <v-card
+        v-else-if="online.status === 'done' && !online.recipes.length"
+        class="text-center pa-8"
+        elevation="0"
+        border
+      >
+        <div class="text-medium-emphasis">{{ t('online.empty') }}</div>
+      </v-card>
+
+      <div v-else-if="online.recipes.length" class="recipe-grid">
+        <v-card
+          v-for="recipe in online.recipes"
+          :key="recipe.id"
+          class="recipe-card"
+          elevation="0"
+          border
+        >
+          <v-img :src="`${recipe.image}/medium`" :alt="recipe.name" height="160" cover />
+          <v-card-item>
+            <v-card-title class="font-weight-bold">{{ recipe.name }}</v-card-title>
+            <v-card-subtitle>
+              {{ [recipe.area, recipe.category].filter(Boolean).join(' · ') }}
+            </v-card-subtitle>
+          </v-card-item>
+
+          <v-card-text>
+            <v-progress-linear
+              :model-value="recipe.match * 100"
+              :color="recipe.missing.length ? 'warning' : 'success'"
+              rounded
+              height="8"
+              class="mb-3"
+            />
+            <div v-if="!recipe.missing.length" class="text-success font-weight-bold">
+              <v-icon icon="mdi-check-circle" size="small" /> {{ t('home.haveAll') }}
+            </div>
+            <div v-else class="text-warning font-weight-bold">
+              <v-icon icon="mdi-cart-outline" size="small" /> {{ t('online.alsoNeed') }}
+              {{ recipe.missing.join(', ') }}
+            </div>
+          </v-card-text>
+
+          <v-card-actions class="px-4 pb-4 pt-0">
+            <v-btn
+              :href="onlineYoutube(recipe)"
+              target="_blank"
+              rel="noopener"
+              size="small"
+              variant="tonal"
+              color="red"
+              prepend-icon="mdi-youtube"
+            >
+              {{ t('home.watch') }}
+            </v-btn>
+            <v-btn
+              :href="recipe.source"
+              target="_blank"
+              rel="noopener"
+              size="small"
+              variant="text"
+              prepend-icon="mdi-open-in-new"
+            >
+              {{ t('online.fullRecipe') }}
+            </v-btn>
+          </v-card-actions>
+        </v-card>
+      </div>
+    </section>
   </v-container>
 </template>
 

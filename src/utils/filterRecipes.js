@@ -9,7 +9,7 @@ export function normalize(ingredient) {
   return value
 }
 
-export function filterRecipes(recipes, userIngredients, { maxMissing = 1 } = {}) {
+export function filterRecipes(recipes, userIngredients, { maxMissing = 0 } = {}) {
   const have = new Set([...userIngredients, ...PANTRY_STAPLES].map(normalize))
 
   return recipes

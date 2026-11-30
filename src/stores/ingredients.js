@@ -20,9 +20,7 @@ watch(userIngredients, (value) => localStorage.setItem(STORAGE_KEY, JSON.stringi
 })
 
 export function addIngredient(raw) {
-  const value = String(raw ?? '')
-    .trim()
-    .toLowerCase()
+  const value = toCanonical(raw)
   if (value && !userIngredients.value.includes(value)) userIngredients.value.push(value)
 }
 

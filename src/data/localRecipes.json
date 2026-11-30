@@ -94,5 +94,229 @@
     "emoji": "🥞",
     "time": 20,
     "ingredients": ["flour", "egg", "milk", "sugar", "butter"]
+  },
+  {
+    "id": 13,
+    "name": "Creamy Chicken & Mushrooms",
+    "name_es": "Pollo cremoso con champiñones",
+    "emoji": "🍄",
+    "time": 30,
+    "ingredients": ["chicken", "mushroom", "butter", "milk", "salt", "pepper"]
+  },
+  {
+    "id": 14,
+    "name": "Garlic Butter Mushrooms",
+    "name_es": "Champiñones al ajillo",
+    "emoji": "🧄",
+    "time": 15,
+    "ingredients": ["mushroom", "butter", "garlic", "salt"]
+  },
+  {
+    "id": 15,
+    "name": "Pan-Seared Chicken",
+    "name_es": "Pollo a la plancha",
+    "emoji": "🍗",
+    "time": 20,
+    "ingredients": ["chicken", "butter", "salt", "pepper"]
+  },
+  {
+    "id": 16,
+    "name": "Mushroom Omelette",
+    "name_es": "Omelette de champiñones",
+    "emoji": "🍳",
+    "time": 15,
+    "ingredients": ["egg", "mushroom", "butter", "salt"]
+  },
+  {
+    "id": 17,
+    "name": "Mushroom Risotto",
+    "name_es": "Risotto de champiñones",
+    "emoji": "🍚",
+    "time": 40,
+    "ingredients": ["rice", "mushroom", "onion", "butter", "broth", "cheese"]
+  },
+  {
+    "id": 18,
+    "name": "Creamy Mushroom Pasta",
+    "name_es": "Pasta cremosa con champiñones",
+    "emoji": "🍝",
+    "time": 25,
+    "ingredients": ["pasta", "mushroom", "butter", "milk", "garlic"]
+  },
+  {
+    "id": 19,
+    "name": "Cream of Mushroom Soup",
+    "name_es": "Crema de champiñones",
+    "emoji": "🥣",
+    "time": 35,
+    "ingredients": ["mushroom", "onion", "butter", "milk", "broth"]
+  },
+  {
+    "id": 20,
+    "name": "Chicken Alfredo",
+    "name_es": "Pasta Alfredo con pollo",
+    "emoji": "🍝",
+    "time": 30,
+    "ingredients": ["pasta", "chicken", "butter", "milk", "cheese", "garlic"]
+  },
+  {
+    "id": 21,
+    "name": "Chicken Stir-Fry",
+    "name_es": "Salteado de pollo",
+    "emoji": "🥢",
+    "time": 25,
+    "ingredients": ["chicken", "bell pepper", "onion", "soy sauce", "oil"]
+  },
+  {
+    "id": 22,
+    "name": "Chicken Quesadilla",
+    "name_es": "Quesadilla de pollo",
+    "emoji": "🌮",
+    "time": 15,
+    "ingredients": ["tortilla", "chicken", "cheese"]
+  },
+  {
+    "id": 23,
+    "name": "Chicken Soup",
+    "name_es": "Sopa de pollo",
+    "emoji": "🍲",
+    "time": 60,
+    "ingredients": ["chicken", "carrot", "onion", "water", "salt"]
+  },
+  {
+    "id": 24,
+    "name": "Bean Tacos",
+    "name_es": "Tacos de frijoles",
+    "emoji": "🌮",
+    "time": 20,
+    "ingredients": ["tortilla", "bean", "onion", "tomato"]
+  },
+  {
+    "id": 25,
+    "name": "Beef Tacos",
+    "name_es": "Tacos de carne",
+    "emoji": "🌮",
+    "time": 25,
+    "ingredients": ["tortilla", "ground beef", "onion", "tomato"]
+  },
+  {
+    "id": 26,
+    "name": "Rice and Beans",
+    "name_es": "Arroz con frijoles",
+    "emoji": "🍛",
+    "time": 35,
+    "ingredients": ["rice", "bean", "onion", "garlic"]
+  },
+  {
+    "id": 27,
+    "name": "Guacamole",
+    "name_es": "Guacamole",
+    "emoji": "🥑",
+    "time": 10,
+    "ingredients": ["avocado", "tomato", "onion", "lemon", "salt"]
+  },
+  {
+    "id": 28,
+    "name": "Tuna Sandwich",
+    "name_es": "Sándwich de atún",
+    "emoji": "🥪",
+    "time": 5,
+    "ingredients": ["bread", "tuna", "mayonnaise"]
+  },
+  {
+    "id": 29,
+    "name": "Ham & Cheese Sandwich",
+    "name_es": "Sándwich de jamón y queso",
+    "emoji": "🥪",
+    "time": 10,
+    "ingredients": ["bread", "ham", "cheese", "butter"]
+  },
+  {
+    "id": 30,
+    "name": "Cheeseburger",
+    "name_es": "Hamburguesa con queso",
+    "emoji": "🍔",
+    "time": 20,
+    "ingredients": ["ground beef", "bread", "cheese"]
+  },
+  {
+    "id": 31,
+    "name": "French Toast",
+    "name_es": "Torrijas",
+    "emoji": "🍞",
+    "time": 15,
+    "ingredients": ["bread", "egg", "milk", "sugar", "butter"]
+  },
+  {
+    "id": 32,
+    "name": "Bacon & Eggs",
+    "name_es": "Huevos con tocino",
+    "emoji": "🥓",
+    "time": 10,
+    "ingredients": ["bacon", "egg", "salt"]
+  },
+  {
+    "id": 33,
+    "name": "Pasta Carbonara",
+    "name_es": "Pasta carbonara",
+    "emoji": "🍝",
+    "time": 20,
+    "ingredients": ["pasta", "bacon", "egg", "cheese"]
+  },
+  {
+    "id": 34,
+    "name": "Mac and Cheese",
+    "name_es": "Macarrones con queso",
+    "emoji": "🧀",
+    "time": 20,
+    "ingredients": ["pasta", "cheese", "milk", "butter"]
+  },
+  {
+    "id": 35,
+    "name": "Buttered Corn",
+    "name_es": "Elote con mantequilla",
+    "emoji": "🌽",
+    "time": 15,
+    "ingredients": ["corn", "butter", "salt"]
+  },
+  {
+    "id": 36,
+    "name": "Honey-Glazed Carrots",
+    "name_es": "Zanahorias glaseadas con miel",
+    "emoji": "🥕",
+    "time": 30,
+    "ingredients": ["carrot", "butter", "honey", "salt"]
+  },
+  {
+    "id": 37,
+    "name": "Oatmeal",
+    "name_es": "Avena",
+    "emoji": "🥣",
+    "time": 10,
+    "ingredients": ["oat", "milk", "sugar"]
+  },
+  {
+    "id": 38,
+    "name": "Banana Smoothie",
+    "name_es": "Licuado de plátano",
+    "emoji": "🍌",
+    "time": 5,
+    "ingredients": ["banana", "milk", "honey"]
+  },
+  {
+    "id": 39,
+    "name": "Yogurt Parfait",
+    "name_es": "Parfait de yogur",
+    "emoji": "🍨",
+    "time": 5,
+    "ingredients": ["yogurt", "oat", "honey", "banana"]
+  },
+  {
+    "id": 40,
+    "name": "Caramelized Apples",
+    "name_es": "Manzanas caramelizadas",
+    "emoji": "🍎",
+    "time": 15,
+    "ingredients": ["apple", "butter", "sugar"]
   }
 ]

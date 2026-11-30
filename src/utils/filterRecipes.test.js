@@ -23,3 +23,12 @@ test('recipes missing more than maxMissing are excluded', () => {
   const result = filterRecipes(recipes, ['chicken'])
   assert.ok(result.every((r) => r.missing.length <= 1))
 })
+
+test('only recipes you can fully make are suggested', () => {
+  const result = filterRecipes(recipes, ['chicken', 'butter', 'milk', 'mushrooms'])
+  const names = result.map((r) => r.name)
+  assert.ok(names.includes('Creamy Chicken & Mushrooms'))
+  assert.ok(!names.includes('Mashed Potatoes'))
+  assert.ok(!names.includes('Scrambled Eggs'))
+  assert.ok(result.every((r) => r.missing.length === 0))
+})
