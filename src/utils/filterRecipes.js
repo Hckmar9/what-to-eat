@@ -1,6 +1,10 @@
 // Basic items almost every kitchen has; they never count as "missing".
 export const PANTRY_STAPLES = ['salt', 'pepper', 'oil', 'olive oil', 'water', 'sugar']
 
+// How many ingredients a suggested recipe may need beyond what you have.
+// Requiring 0 hid almost everything unless you entered a recipe's exact list.
+export const SUGGEST_MAX_MISSING = 2
+
 // "Potatoes" → "potato", "eggs" → "egg"
 export function normalize(ingredient) {
   const value = ingredient.toLowerCase().trim()

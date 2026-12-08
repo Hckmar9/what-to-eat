@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, watch } from 'vue'
-import { filterRecipes, allIngredients } from '@/utils/filterRecipes'
+import { SUGGEST_MAX_MISSING, filterRecipes, allIngredients } from '@/utils/filterRecipes'
 import localRecipes from '@/data/localRecipes.json'
 import { youtubeUrl, googleUrl } from '@/utils/recipeLinks'
 import { findOnlineRecipes } from '@/utils/mealdb'
@@ -16,7 +16,9 @@ import {
 const search = ref('')
 const suggestions = allIngredients(localRecipes)
 
-const results = computed(() => filterRecipes(localRecipes, userIngredients.value))
+const results = computed(() =>
+  filterRecipes(localRecipes, userIngredients.value, { maxMissing: SUGGEST_MAX_MISSING }),
+)
 const available = computed(() => suggestions.filter((s) => !userIngredients.value.includes(s)))
 const quickPicks = computed(() => available.value.slice(0, 8))
 // Dropdown shows names in the current language; the store maps them back to canonical keys.

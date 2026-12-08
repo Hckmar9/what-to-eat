@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { filterRecipes } from './filterRecipes.js'
+import { filterRecipes, SUGGEST_MAX_MISSING } from './filterRecipes.js'
 import recipes from '../data/localRecipes.json' with { type: 'json' }
 
 test('pantry staples are not counted as missing', () => {
@@ -31,4 +31,10 @@ test('only recipes you can fully make are suggested', () => {
   assert.ok(!names.includes('Mashed Potatoes'))
   assert.ok(!names.includes('Scrambled Eggs'))
   assert.ok(result.every((r) => r.missing.length === 0))
+})
+
+test('a single common ingredient suggests recipes when a few extras are allowed', () => {
+  const result = filterRecipes(recipes, ['chicken', 'tomato'], { maxMissing: SUGGEST_MAX_MISSING })
+  assert.ok(result.length > 0)
+  assert.ok(result.every((r) => r.missing.length <= SUGGEST_MAX_MISSING))
 })

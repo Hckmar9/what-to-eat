@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import { Wheel } from 'spin-wheel'
-import { filterRecipes } from '@/utils/filterRecipes'
+import { SUGGEST_MAX_MISSING, filterRecipes } from '@/utils/filterRecipes'
 import localRecipes from '@/data/localRecipes.json'
 import { userIngredients } from '@/stores/ingredients'
 import { youtubeUrl, googleUrl } from '@/utils/recipeLinks'
@@ -16,7 +16,9 @@ const winner = ref(null)
 const showWinner = ref(false)
 let wheel = null
 
-const recipes = computed(() => filterRecipes(localRecipes, userIngredients.value))
+const recipes = computed(() =>
+  filterRecipes(localRecipes, userIngredients.value, { maxMissing: SUGGEST_MAX_MISSING }),
+)
 
 // Ease-out quart: fast start, long satisfying slow-down.
 const easeOut = (t) => 1 - Math.pow(1 - t, 4)
